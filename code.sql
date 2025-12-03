@@ -1,0 +1,42 @@
+CREATE TABLE BDE(
+id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+fname 	VARCHAR(20),
+lname 	VARCHAR(20),
+email 	VARCHAR(30),
+role VARCHAR(30),
+join_date 	DATE
+) ENGINE=InnoDB;
+
+CREATE TABLE evenements(
+id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+event_date DATE ,
+budget INT ,
+sponsored INT,
+name 	VARCHAR(20),
+FOREIGN KEY(sponsored_event) REFERENCES sponsors(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE student(
+id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+fname 	VARCHAR(20),
+lname 	VARCHAR(20),
+email 	VARCHAR(30),
+statuss VARCHAR(20)
+) ENGINE=InnoDB;
+
+CREATE TABLE sponsors(
+id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+name 	VARCHAR(20),
+email 	VARCHAR(30),
+telephone VARCHAR(20),
+montant INT
+) ENGINE=InnoDB;
+
+CREATE TABLE activities(
+id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+name VARCHAR(20),
+location 	VARCHAR(20),
+ttime TIME,
+members INT,
+FOREIGN KEY(members) REFERENCES BDE(id)
+) ENGINE=InnoDB;
